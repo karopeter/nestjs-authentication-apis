@@ -9,6 +9,7 @@ import type { User } from "../../generated/prisma/client.js";
       const request = ctx 
          .switchToHttp()
          .getRequest<{ user: User }>();
-      return request.user;
+         return data ? request.user[data] : request.user;
+      //return request.user;
     },
  );
